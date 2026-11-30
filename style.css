@@ -1,0 +1,237 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    color: #201b1b;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 1.1rem;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+h2 { font-size: 2rem; margin: 10px 0; text-align: center; }
+h3 { color: #181616; font-size: 2rem; margin: 10px 0; text-align: center; }
+h4 { color: #1f1b1b; font-size: 1.5rem; margin: 15px 0 5px; text-align: center; }
+
+p {
+    font-size: 1.25rem;
+    margin: 5px 0 15px;
+    text-align: center;
+}
+
+.note {
+    font-size: 1rem;
+    color: #555;
+}
+
+/* ---------- Forms ---------- */
+.card {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 100%;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    max-width: 320px;
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+}
+
+input[type="text"]:focus, input[type="number"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* ---------- Buttons (<button> and <a class="btn">) ---------- */
+button, .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-family: inherit;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover, .btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-3px);
+}
+
+button:active, .btn:active {
+    transform: translateY(0);
+}
+
+button:focus-visible, .btn:focus-visible {
+    outline: 3px solid #181616;
+    outline-offset: 2px;
+}
+
+.button-container {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------- Dice and choices (drawn as inline SVG) ---------- */
+.dice-container, .choices {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.dice-container .die, .choices .rps-icon {
+    width: 100px;
+    height: 100px;
+    max-width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.dice-container .die:hover, .choices .rps-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Your own image files (the drawn fallbacks have their own frame) */
+img.die, img.rps-icon {
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #007bff;
+}
+
+/* A die that was just re-rolled */
+.die.changed {
+    outline: 4px solid #f9a825;
+    outline-offset: 2px;
+}
+
+/* Dice / choices picked with a hidden checkbox or radio */
+.dice-pick, .choice-label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.dice-pick input, .choice-label input {
+    position: absolute;
+    opacity: 0;
+}
+
+.dice-pick input:checked + .die,
+.choice-label input:checked + .rps-icon {
+    outline: 4px solid #5cb85c;
+    outline-offset: 2px;
+}
+
+.dice-pick input:focus-visible + .die,
+.choice-label input:focus-visible + .rps-icon {
+    outline: 3px dashed #181616;
+    outline-offset: 2px;
+}
+
+.dice-pick input:checked ~ span::before {
+    content: "\2713  ";
+}
+
+.choice-label input:checked ~ span {
+    font-weight: bold;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+    width: min(100%, 700px);
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #007bff;
+    color: #fff;
+}
+
+td .rps-icon {
+    width: 48px;
+    height: 48px;
+    vertical-align: middle;
+}
+
+tr:nth-child(even) { background-color: #f9f9f9; }
+tr:hover { background-color: #f1f1f1; }
+
+tr.current td {
+    background-color: #fff6d6;
+    font-weight: bold;
+}
+
+tr.winner-row td {
+    background-color: #e3f4e3;
+    font-weight: bold;
+}
+
+/* ---------- Messages ---------- */
+.winner-message {
+    color: #2d7a2d;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.error {
+    color: #cc2222;
+}
